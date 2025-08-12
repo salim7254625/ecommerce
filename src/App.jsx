@@ -1,18 +1,21 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
-import Home from './page/Home'
 
-function App() {
-  const [count, setCount] = useState(0)
+import { createBrowserRouter, createRoutesFromElements, Route, RouterProvider } from 'react-router-dom';
 
+import RootLayout from './Compunent/RootLayout'
+import Footer from './Compunent/Footer';
+import Navbar from './Compunent/Navbar';
+
+let router = createBrowserRouter(createRoutesFromElements(
+  <Route element={<RootLayout/>}>
+    <Route path="/" element={<Navbar/>}></Route>
+    <Route path="/" element={<Footer/>}></Route>
+  </Route>
+))
+  function App(){
   return (
-  <>
-  <Home/>
-  
-  </>
+    <> 
+    <RouterProvider router={router}></RouterProvider>
+    </>
   )
 }
-
 export default App
